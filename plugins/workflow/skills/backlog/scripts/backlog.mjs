@@ -13,7 +13,8 @@ import path from "node:path";
 // words in its own header and used six; assuming the header cost 7 items, which migrated `open`
 // into the untriaged set. Widening `migrate.py` alone is half a fix — every consumer that decides
 // "is this open?" shares this list, or the newly-closed items still read as open here.
-const CLOSED = /^(DONE|KILLED|CLOSED|SUPERSEDED|RETIRED|RESOLVED)\b/u;
+// Any letter case: `status:` holds nothing but the status, so a hand-typed `done` closes an item too.
+const CLOSED = /^(DONE|KILLED|CLOSED|SUPERSEDED|RETIRED|RESOLVED)\b/iu;
 
 // A YAML single-quoted scalar escapes one thing: a quote, doubled. Strip the wrapper and undo it,
 // or the reader shows the escape — `Exception''s` reached every grooming pass because the writer

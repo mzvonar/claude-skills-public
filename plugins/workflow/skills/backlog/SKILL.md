@@ -340,6 +340,8 @@ index with nothing reporting it at all.
 The closed vocabulary (`DONE`, `KILLED`, `CLOSED`, `SUPERSEDED`, `RETIRED`, `RESOLVED`) is shared
 by `backlog.mjs`, `validate.mjs`, `verify-migration.mjs` and `migrate.py`. It is corpus data: if
 your ledger retires items with another word, add it to all four, or those items read as open.
+The first two read the `status` field in any letter case (`status: done` closes an item). The two
+migration scripts match uppercase only, because they search prose, where "done" is an ordinary word.
 
 ### Generator conventions (optional)
 

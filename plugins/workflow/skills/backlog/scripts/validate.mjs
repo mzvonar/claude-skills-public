@@ -26,7 +26,8 @@ const DEFAULT_INDEX_NAME = "index.md";
 // words in its own header and used six; assuming the header cost 7 items, which migrated `open`
 // into the untriaged set. Widening `migrate.py` alone is half a fix — every consumer that decides
 // "is this open?" shares this list, or the newly-closed items still read as open here.
-const CLOSED = /^(DONE|KILLED|CLOSED|SUPERSEDED|RETIRED|RESOLVED)\b/u;
+// Any letter case: `status:` holds nothing but the status, so a hand-typed `done` closes an item too.
+const CLOSED = /^(DONE|KILLED|CLOSED|SUPERSEDED|RETIRED|RESOLVED)\b/iu;
 
 // Policies differ in what makes an item ACTIONABLE, and nothing else.
 //   deferred-work — an open item must say when it becomes actionable (`trigger`). Parked work with

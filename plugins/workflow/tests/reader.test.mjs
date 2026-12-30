@@ -70,4 +70,18 @@ describe("backlog.mjs", () => {
       rmSync(dir, { force: true, recursive: true });
     }
   });
+
+  it("filters a closed word in any letter case, and only as the status's first word", () => {
+    // `status: done`, typed by hand, showed 31 finished items of one ledger as open work.
+    const items = {};
+    for (const [i, status] of ["done", "Closed (2026-01-01)", "resolved", "not done", "undone", "open"].entries()) {
+      items[`dw-00${i + 1}-c.md`] = `---\nid: dw-00${i + 1}\nsummary: 's'\nstatus: ${status}\ntrigger: t\n---\n- **B.**\n`;
+    }
+    const dir = withItems(items);
+    try {
+      assert.deepEqual(JSON.parse(read(dir, "--json")).map((i) => i.status), ["not done", "undone", "open"]);
+    } finally {
+      rmSync(dir, { force: true, recursive: true });
+    }
+  });
 });

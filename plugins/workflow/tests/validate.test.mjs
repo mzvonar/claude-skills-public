@@ -190,6 +190,20 @@ describe("scanBacklog", () => {
   });
 });
 
+describe("the closed vocabulary", () => {
+  it("asks no trigger of an item closed in lowercase, as the reader shows it closed", () => {
+    const dir = cleanTree();
+    try {
+      writeFileSync(path.join(dir, STEM, "dw-002-b.md"), detail({ id: "dw-002", status: "done", summary: "'B'" }));
+      assert.deepEqual(scan(dir), []);
+      writeFileSync(path.join(dir, STEM, "dw-002-b.md"), detail({ id: "dw-002", status: "undone", summary: "'B'" }));
+      assert.deepEqual(codes(scan(dir)), ["NO_TRIGGER"]);
+    } finally {
+      rmSync(dir, { force: true, recursive: true });
+    }
+  });
+});
+
 describe("defects and states", () => {
   const SCRIPT = path.join(import.meta.dirname, "..", "skills", "backlog", "scripts", "validate.mjs");
   const cli = (dir, ...flags) =>
